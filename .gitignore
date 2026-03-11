@@ -1,0 +1,9 @@
+/target/
+Cargo.lock
+*.swp
+*.swo
+*~
+.DS_Store
+megalodon-report.*
+megalodon-monitor-state.json
+*.reduced
