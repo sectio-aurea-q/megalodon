@@ -1,6 +1,6 @@
 # 🦈 MEGALODON — Automated Cryptographic Risk Platform
 
-**The world's first unified cryptographic security tool combining memory scanning, timing analysis, lattice reduction, RSA factorization, and continuous monitoring in a single Rust binary.**
+**A cryptographic security tool that combines memory scanning, timing analysis, lattice reduction, RSA factorization and continuous monitoring in a single Rust binary.**
 
 *By sectio-aurea-q | MEGALODON Research Program*
 
@@ -27,12 +27,10 @@ Binary: `target/release/megalodon`
 | `megalodon health` | Full infrastructure health check (runs all modules) |
 | `megalodon report` | Generate HTML/JSON/Markdown risk reports |
 
-## What Makes MEGALODON Unique
+## Capabilities
 
-No other tool combines these capabilities in one binary:
-
-1. **Memory Secret Scanning** — Live process memory analysis (proven: 71 findings across 8 apps on macOS)
-2. **Timing Side-Channel Analysis** — Automated detection with Welch's t-test and Cohen's d (proven: timing leak in CRYSTALS-Kyber)
+1. **Memory Secret Scanning** — Live process memory analysis (71 findings across 8 apps on macOS)
+2. **Timing Side-Channel Analysis** — Automated detection with Welch's t-test and Cohen's d (an earlier reported CRYSTALS-Kyber timing leak was a measurement artifact; see the correction below)
 3. **RSA Factorization Suite** — Fermat, Pollard-Rho, Pollard p-1 with weakness analysis
 4. **Lattice Reduction Engine** — Pure Rust LLL and BKZ for post-quantum crypto analysis
 5. **Continuous Monitoring** — 24/7 scanning with delta detection, new/resolved alerts
@@ -52,7 +50,7 @@ megalodon monitor --target ./my-project --interval 60
 
 Built on real-world security research:
 
-- **P1**: Timing oracle on CRYSTALS-Kyber — ~1200-1500ns leak, Cohen's d = 0.63-0.73
+- **P1 (corrected, 13 October 2026)**: a timing difference reported for CRYSTALS-Kyber (~1200–1500 ns, Cohen's d = 0.63–0.73) was an artifact of block-wise measurement (warm-up and clock drift) and is withdrawn. With interleaved measurement, ML-KEM-768 is constant-time (maximum Cohen's d = 0.018); see [VÄRN-60](https://sectio-aurea-q.github.io/varn-60.html).
 - **P2**: Process memory scanner for Apple Silicon — 71 findings across 16 apps (8 vulnerable)
 
 ## License
